@@ -1,0 +1,95 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Space Grotesk", ui-sans-serif, sans-serif;
+  --font-body: "Inter", ui-sans-serif, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-primary-50: #eef0fd;
+  --color-primary-100: #dfe1fb;
+  --color-primary-400: #7c7ff0;
+  --color-primary-500: #4F46E5;
+  --color-primary-600: #4038c4;
+  --color-primary-700: #322da3;
+
+  --color-secondary-400: #34d399;
+  --color-secondary-500: #10B981;
+  --color-secondary-600: #059669;
+
+  --color-accent-400: #fbbf24;
+  --color-accent-500: #F59E0B;
+  --color-accent-600: #d97706;
+
+  --color-surface-dark-0: #0F172A;
+  --color-surface-dark-1: #111827;
+  --color-surface-dark-2: #1E293B;
+}
+
+:root {
+  color-scheme: light;
+  --bg: #F8F9FC;
+  --bg-elevated: #ffffff;
+  --border: #E5E7EE;
+  --text: #0F172A;
+  --text-muted: #64748B;
+  --ring: #4F46E5;
+}
+
+.dark {
+  color-scheme: dark;
+  --bg: #0F172A;
+  --bg-elevated: #111827;
+  --border: #263043;
+  --text: #F1F5F9;
+  --text-muted: #94A3B8;
+  --ring: #7c7ff0;
+}
+
+* { border-color: var(--border); }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg);
+  color: var(--text);
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+h1, h2, h3, h4, .font-display { font-family: var(--font-display); }
+.font-data { font-family: var(--font-mono); }
+
+::selection { background: var(--color-primary-500); color: white; }
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 999px; }
+
+.dot-grid {
+  background-image: radial-gradient(currentColor 1px, transparent 1px);
+  background-size: 22px 22px;
+  color: var(--border);
+  opacity: 0.6;
+}
+
+.funding-ring circle { transition: stroke-dashoffset 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+
+.glass {
+  background: color-mix(in oklab, var(--bg-elevated) 72%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.card-surface {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-up { animation: fade-up 0.5s ease both; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

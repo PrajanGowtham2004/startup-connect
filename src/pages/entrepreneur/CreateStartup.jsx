@@ -7,9 +7,15 @@ export default function CreateStartup() {
   const { createStartup } = useData();
   const navigate = useNavigate();
 
-  const handleSubmit = (data) => {
-    const startup = createStartup(data);
-    navigate(`/startup/${startup.id}`);
+  const handleSubmit = async (data) => {
+    try {
+      const startup = await createStartup(data);
+      if (startup?.id) {
+        navigate(`/startup/${startup.id}`);
+      }
+    } catch {
+      // error toast already shown in DataContext
+    }
   };
 
   return (

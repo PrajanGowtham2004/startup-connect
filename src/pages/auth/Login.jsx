@@ -16,18 +16,21 @@ export default function Login() {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
-  const submit = (e) => {
+  const submit = async (e) => {
     e.preventDefault();
     setError('');
     setLoading(true);
-    setTimeout(() => {
-      const res = login(form.email, form.password);
+    try {
+      const res = await login(form.email, form.password);
       setLoading(false);
       if (!res.ok) { setError(res.error); return; }
       toast.success(`Welcome back, ${res.user.name.split(' ')[0]}!`);
       const dest = location.state?.from?.pathname || (res.user.role === 'entrepreneur' ? '/entrepreneur/dashboard' : '/investor/dashboard');
       navigate(dest, { replace: true });
-    }, 400);
+    } catch (err) {
+      setLoading(false);
+      setError(err.message || 'An error occurred during login.');
+    }
   };
 
   const fillDemo = (role) => {

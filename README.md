@@ -1,26 +1,56 @@
 # StartupConnect
 
-**Where Ideas Meet Investment.** A frontend-only React app connecting entrepreneurs with investors — no backend, all data lives in `localStorage`.
+**Where Ideas Meet Investment.** A full-stack MERN (MongoDB, Express, React, Node.js) app connecting entrepreneurs with investors.
 
-## Local setup
+## Architecture
+
+- **Frontend**: React 19, Vite 8, Tailwind CSS v4, Framer Motion, Recharts, React Router DOM v7
+- **Backend**: Node.js, Express, Mongoose, JWT authentication, bcryptjs
+- **Database**: MongoDB Atlas (or local MongoDB)
+
+---
+
+## Getting Started
+
+### 1. Configure MongoDB Atlas
+
+Open [server/.env](file:///d:/Projects/startup-connect/server/.env) and paste your MongoDB Atlas connection string:
+
+```env
+PORT=5000
+MONGO_URI=mongodb+srv://<username>:<password>@cluster0.mongodb.net/startup-connect?retryWrites=true&w=majority
+JWT_SECRET=startup_connect_super_secret_jwt_key_2026
+```
+
+> **Note on MongoDB Atlas:** Make sure your database user has read/write privileges and your current IP address (or `0.0.0.0/0`) is added to **Network Access** in the Atlas dashboard.
+
+### 2. Seed Initial Demo Data
+
+Populate your MongoDB Atlas database with demo startups, founders, and investors:
 
 ```bash
-npm install
+npm run seed
+```
+
+### 3. Run Development Servers
+
+Run the backend in one terminal:
+```bash
+npm run server
+```
+
+Run the frontend in another terminal:
+```bash
 npm run dev
 ```
 
-Then open the printed local URL (usually `http://localhost:5173`).
+Then open `http://localhost:5173`. Requests to `/api/*` are automatically proxied to the backend on port 5000.
 
-To build for production:
+---
 
-```bash
-npm run build
-npm run preview
-```
+## Demo Accounts
 
-## Demo accounts
-
-The Login page has "As Founder" / "As Investor" quick-fill buttons, or use these directly:
+The Login page has "As Founder" / "As Investor" quick-fill buttons:
 
 | Role | Email | Password |
 |---|---|---|

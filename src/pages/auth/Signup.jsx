@@ -15,12 +15,12 @@ export default function Signup() {
   const [form, setForm] = useState({ name: '', email: '', password: '', confirmPassword: '' });
   const [error, setError] = useState('');
 
-  const submit = (e) => {
+  const submit = async (e) => {
     e.preventDefault();
     setError('');
     if (form.password !== form.confirmPassword) return setError('Passwords do not match.');
     if (form.password.length < 6) return setError('Password must be at least 6 characters.');
-    const res = signup({ name: form.name, email: form.email, password: form.password, role });
+    const res = await signup({ name: form.name, email: form.email, password: form.password, role });
     if (!res.ok) return setError(res.error);
     toast.success('Account created! Welcome to StartupConnect.');
     navigate(role === 'entrepreneur' ? '/entrepreneur/dashboard' : '/investor/dashboard', { replace: true });

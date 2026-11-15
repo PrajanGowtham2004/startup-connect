@@ -14,9 +14,13 @@ export default function EditStartup() {
   if (!startup) return <Navigate to="/entrepreneur/startups" replace />;
   if (startup.ownerId !== currentUser.id) return <Navigate to="/entrepreneur/startups" replace />;
 
-  const handleSubmit = (data) => {
-    updateStartup(id, data);
-    navigate(`/startup/${id}`);
+  const handleSubmit = async (data) => {
+    try {
+      await updateStartup(id, data);
+      navigate(`/startup/${id}`);
+    } catch {
+      // error handled in DataContext
+    }
   };
 
   return (

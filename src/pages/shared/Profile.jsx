@@ -16,9 +16,9 @@ export default function Profile() {
   const fields = isEnt ? ['bio', 'location', 'website', 'linkedin', 'experience'] : ['bio', 'location', 'company', 'investmentRange'];
   const completion = Math.round((fields.filter((f) => currentUser[f]).length / fields.length) * 100);
 
-  const save = (e) => {
+  const save = async (e) => {
     e.preventDefault();
-    updateProfile(form);
+    await updateProfile(form);
     setEditOpen(false);
   };
 

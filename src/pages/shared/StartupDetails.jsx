@@ -8,6 +8,7 @@ import {
 } from 'react-icons/fi';
 import { useData } from '../../context/DataContext';
 import { useAuth } from '../../context/AuthContext';
+import { startupsApi } from '../../services/api';
 import Card from '../../components/ui/Card';
 import Badge from '../../components/ui/Badge';
 import Button from '../../components/ui/Button';
@@ -17,21 +18,53 @@ import { Field, Textarea } from '../../components/ui/Input';
 
 export default function StartupDetails() {
   const { id } = useParams();
-  const { startups, incrementViews, isBookmarked, toggleBookmark, sendRequest } = useData();
+  const { startups, loading: dataLoading, incrementViews, isBookmarked, toggleBookmark, sendRequest } = useData();
   const { currentUser } = useAuth();
   const [interestOpen, setInterestOpen] = useState(false);
   const [message, setMessage] = useState('');
+  const [singleStartup, setSingleStartup] = useState(null);
+  const [fetchingSingle, setFetchingSingle] = useState(false);
+  const [failed, setFailed] = useState(false);
 
-  const startup = startups.find((s) => s.id === id);
+  const startup = startups.find((s) => s.id === id) || singleStartup;
 
   useEffect(() => {
-    if (startup) incrementViews(startup.id);
+    if (!startup && !dataLoading && !fetchingSingle && !failed) {
+      setFetchingSingle(true);
+      startupsApi.getById(id)
+        .then((data) => {
+          setSingleStartup(data);
+          setFetchingSingle(false);
+        })
+        .catch(() => {
+          setFetchingSingle(false);
+          setFailed(true);
+        });
+    }
+  }, [id, startup, dataLoading, fetchingSingle, failed]);
+
+  useEffect(() => {
+    if (startup?.id) incrementViews(startup.id);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [id]);
+  }, [startup?.id]);
 
-  if (!startup) return <Navigate to="/404" replace />;
+  if (dataLoading || (fetchingSingle && !startup)) {
+    return (
+      <div className="space-y-6 animate-pulse">
+        <div className="h-44 w-full rounded-3xl bg-black/10 dark:bg-white/10" />
+        <div className="grid gap-6 lg:grid-cols-3">
+          <div className="h-64 rounded-2xl bg-black/10 dark:bg-white/10 lg:col-span-2" />
+          <div className="h-64 rounded-2xl bg-black/10 dark:bg-white/10" />
+        </div>
+      </div>
+    );
+  }
 
-  const bookmarked = currentUser.role === 'investor' && isBookmarked(startup.id, currentUser.id);
+  if (failed || (!startup && !dataLoading && !fetchingSingle)) {
+    return <Navigate to="/404" replace />;
+  }
+
+  const bookmarked = currentUser?.role === 'investor' && isBookmarked(startup.id, currentUser.id);
 
   const handleShare = () => {
     navigator.clipboard?.writeText(window.location.href);
@@ -131,7 +164,7 @@ export default function StartupDetails() {
           </Card>
 
           <div className="flex flex-col gap-3">
-            {currentUser.role === 'investor' && (
+            {currentUser?.role === 'investor' && (
               <>
                 <Button onClick={() => setInterestOpen(true)} icon={FiTrendingUp} className="w-full">I'm Interested</Button>
                 <Button variant="outline" onClick={() => toggleBookmark(startup.id)} icon={FiBookmark} className="w-full">
@@ -140,7 +173,7 @@ export default function StartupDetails() {
               </>
             )}
             <Button variant="ghost" onClick={handleShare} icon={FiShare2} className="w-full">Share</Button>
-            {currentUser.role === 'entrepreneur' && startup.ownerId === currentUser.id && (
+            {currentUser?.role === 'entrepreneur' && startup.ownerId === currentUser.id && (
               <Button as={Link} to={`/entrepreneur/startups/${startup.id}/edit`} variant="outline" className="w-full">Edit Startup</Button>
             )}
           </div>

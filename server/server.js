@@ -27,12 +27,21 @@ app.use(async (req, res, next) => {
   }
 });
 
-// Routes
+// Routes (support both /api/* and /* for Vercel serverless compatibility)
 app.use('/api/auth', authRoutes);
+app.use('/auth', authRoutes);
+
 app.use('/api/startups', startupRoutes);
+app.use('/startups', startupRoutes);
+
 app.use('/api/requests', requestRoutes);
+app.use('/requests', requestRoutes);
+
 app.use('/api/messages', messageRoutes);
+app.use('/messages', messageRoutes);
+
 app.use('/api/notifications', notificationRoutes);
+app.use('/notifications', notificationRoutes);
 
 app.get('/api/health', (req, res) => {
   res.json({ status: 'ok', timestamp: new Date() });
